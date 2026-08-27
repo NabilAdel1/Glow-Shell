@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Shell Accessories</title>
+    <link rel="icon" type="/GSAssets/GLOW SHILL LOGO.png" href="/GSAssets/GLOW SHILL LOGO.png">
+    <link rel="stylesheet" href="shop.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Noto+Sans+Old+Hungarian&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#3C2559',
+                            primary: '#623D91',
+                            medium: '#A78ABF',
+                            light: '#DDD1E6',
+                            cyan: '#19B9E3',
+                            aqua: '#7FEAFF'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        lobster: ['Lobster', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-50">
+
+    <div>
+        <!-- Main Navigation Bar -->
+        <nav class="sticky top-0 z-40 glass-nav text-white shadow-lg border-b border-brand-medium/20 bg-brand-dark/95 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('all')">                       
+                        <div class="h-10 flex items-center justify-center">
+                            <img src="/GSAssets/GLOW SHILL LOGO.png" alt="GLOW SHELL LOGO" 
+                                 class="h-full w-auto object-contain transition duration-300">
+                        </div>
+                        <span class="text-2xl font-lobster font-black tracking-wide px-2 text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-light to-brand-aqua">
+                            GLOW SHELL
+                        </span>
+                    </div>
+
+                    <!-- Search Bar (Desktop) -->
+                    <div class="hidden md:flex flex-1 max-w-md mx-8 relative items-center">
+                        <input type="text" id="searchInput" oninput="searchProducts()" placeholder="Search for necklaces, bracelets, glasses, or watches..." 
+                               class="w-full bg-brand-dark/60 text-white placeholder-brand-light/70 text-sm rounded-full py-2.5 pl-11 pr-4 border border-brand-medium/40 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/30 transition">
+                        <button class="absolute left-3 top-1/2 -translate-y-1/2 text-brand-light hover:text-brand-cyan transition flex items-center justify-center">
+                            <i class="fa-solid fa-magnifying-glass text-base"></i>
+                        </button>
+                    </div>
+
+                    <!-- Navigation Action Icons -->
+                    <div class="flex items-center gap-4 sm:gap-6">
+                        <a href="favorites.html" class="relative p-2 text-white/90 hover:text-brand-cyan transition duration-300">
+                            <i class="fa-regular fa-heart text-2xl"></i>
+                            <span id="wishlistBadge" class="absolute -top-1 -right-1 bg-brand-cyan text-brand-dark font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center hidden shadow-sm">0</span>
+                        </a>
+
+                        <button onclick="toggleCartDrawer()" class="relative p-2 text-white/90 hover:text-brand-cyan transition duration-300">
+                            <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                            <span id="cartBadge" class="absolute -top-1 -right-1 bg-brand-cyan text-brand-dark font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                        </button>
+
+                        <button onclick="toggleLoginModal()" id="userProfileBtn" class="group flex items-center gap-2 p-1.5 rounded-full hover:bg-white/10 transition border border-white/20">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/90 group-hover:text-brand-cyan transition">
+                                <i class="fa-regular fa-user" id="userProfileIcon"></i>
+                            </div>
+                            <span id="userProfileLabel" class="hidden lg:inline text-xs font-bold text-white/90 group-hover:text-brand-cyan pr-1 transition">Log In</span>
+                        </button>
+
+                        <button onclick="toggleMobileMenu()" class="md:hidden text-white/90 hover:text-brand-cyan text-2xl p-1 transition duration-300">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Bar Mobile -->
+                <div class="md:hidden pb-4 px-4">
+                    <div class="relative">
+                        <input type="text" id="mobileSearchInput" oninput="searchProductsMobile()" placeholder="Search your favorite accessories..." 
+                               class="w-full bg-brand-dark/80 text-white placeholder-brand-light/70 text-sm rounded-full py-2 pl-10 pr-4 border border-brand-medium/40 focus:outline-none focus:border-brand-cyan">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-brand-light"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN HOME VIEW -->
+        <main id="homeView" class="transition-all duration-300">
+            <!-- Hero Section -->
+            <section class="w-full relative overflow-hidden bg-brand-dark text-white border-y border-brand-medium/30 shadow-xl">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-cyan/20 rounded-full blur-3xl pointer-events-none z-10"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-brand-aqua/20 rounded-full blur-3xl pointer-events-none z-10"></div>
+
+                <div class="hero-bg-image-container dissolve-mask hidden md:block">
+                    <img src="/GSAssets/products/hero s1.png" alt="Accessories Background Poster" class="opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-l from-transparent via-[#3C2559]/30 to-[#3C2559]"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-36 relative z-20">
+                    <div class="grid grid-cols-1 md:grid-cols-12 items-center min-h-[380px] gap-8">
+                        <div class="md:col-span-8 space-y-6 text-center md:text-left">
+                            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight text-white overflow-visible">
+                                Shine with <span class="inline-block px-3 pt-1 pb-3 leading-normal tracking-wide overflow-visible text-transparent bg-clip-text bg-gradient-to-r from-brand-aqua via-brand-cyan to-white">Luxury & Elegance</span>
+                            </h1>
+                            <p class="text-brand-light text-sm sm:text-base max-w-xl font-light">
+                                Discover finest jewelry and accessories carefully crafted to highlight your beauty for daily style and grand occasions.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-4 justify-center md:justify-start">
+                                <a href="#product-grid" class="bg-gradient-to-r from-brand-cyan to-brand-aqua text-brand-dark hover:from-brand-aqua hover:to-brand-cyan font-extrabold px-8 py-3.5 rounded-full transition shadow-lg cyan-glow transform hover:-translate-y-1">
+                                    Shop Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </a>
+                                <a href="#categories-section" class="bg-brand-dark/50 hover:bg-brand-dark text-white border border-brand-medium/50 font-bold px-6 py-3.5 rounded-full transition">
+                                    Explore Categories
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Section -->
+            <section id="categories-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-brand-dark flex items-center gap-2">
+                            Main Categories
+                        </h2>
+                    </div>
+                    <button onclick="filterCategory('all', this)" class="text-brand-primary hover:text-brand-dark font-bold text-sm flex items-center gap-1 transition">
+                        View All <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- الأقسام المحملة ديناميكياً -->
+                <div id="categoriesContainer" class="flex items-center justify-center gap-4 sm:gap-8 overflow-x-auto px-4 py-7 no-scrollbar"></div>
+            </section>
+
+            <!-- Product Grid Section -->
+            <section id="product-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 mb-16">
+                <div class="mb-8 border-b border-brand-light pb-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-2xl font-black text-brand-dark flex items-center gap-2">
+                                Latest Products
+                            </h2>
+                            <p class="text-sm text-brand-dark/70 mt-1 uppercase font-bold" id="activeCategoryText">ALL</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <div class="flex items-center gap-2 flex-1 sm:flex-none min-w-[160px]">
+                            <label for="themeSelect" class="text-xs font-bold text-brand-dark whitespace-nowrap">Style:</label>
+                            <select id="themeSelect" onchange="filterThemeStyle()" class="w-full bg-brand-light/50 border border-brand-medium/50 text-brand-dark text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                                <option value="all">All Styles</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-1 sm:flex-none min-w-[160px]">
+                            <label for="sortSelect" class="text-xs font-bold text-brand-dark whitespace-nowrap">Sort by:</label>
+                            <select id="sortSelect" onchange="sortProducts()" class="w-full bg-brand-light/50 border border-brand-medium/50 text-brand-dark text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                                <option value="featured">Most Popular</option>
+                                <option value="low-high">Price: Low to High</option>
+                                <option value="high-low">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Shopping Cart Drawer Modal -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden transition-opacity duration-300">
+        <div class="absolute inset-0 bg-brand-dark/60 backdrop-blur-sm" onclick="toggleCartDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pr-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between border-l border-brand-light">
+                <div class="p-6 bg-brand-dark text-white flex justify-between items-center border-b border-brand-primary/30">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bag-shopping text-brand-cyan text-xl"></i>
+                        <h3 class="text-lg font-bold">Your Shopping Cart</h3>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="text-brand-light hover:text-brand-aqua text-xl transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+                <div class="p-6 bg-brand-light/30 border-t border-brand-light space-y-4">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-brand-dark/70 font-semibold">Subtotal:</span>
+                        <span id="cartSubtotal" class="font-extrabold text-brand-dark text-lg">0 EGP</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm text-green-600">
+                        <span class="font-semibold">Shipping:</span>
+                        <span class="font-bold">Free</span>
+                    </div>
+                    <div class="border-t border-brand-medium/30 pt-3 flex justify-between items-center">
+                        <span class="font-extrabold text-brand-dark text-base">Total:</span>
+                        <span id="cartTotal" class="font-black text-brand-primary text-xl">0 EGP</span>
+                    </div>
+                    
+                    <button onclick="checkout()" class="w-full bg-gradient-to-r from-brand-cyan to-brand-primary text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-credit-card"></i> Checkout Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-brand-dark/75 backdrop-blur-sm" onclick="toggleLoginModal()"></div>
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-md w-full relative z-10 border border-brand-light p-6 sm:p-8 transition-all">
+            <button onclick="toggleLoginModal()" class="absolute top-4 right-4 bg-brand-light/40 text-brand-dark hover:bg-brand-light w-8 h-8 rounded-full flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-brand-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3 text-brand-primary text-xl">
+                    <i class="fa-solid fa-user-shield" id="loginHeaderIcon"></i>
+                </div>
+                <h3 class="text-xl font-black text-brand-dark" id="loginModalTitle">Log In</h3>
+                <p class="text-xs text-brand-medium font-semibold mt-1">Choose account type and enter details</p>
+            </div>
+
+            <div class="flex bg-brand-light/30 p-1 rounded-2xl mb-6 border border-brand-light">
+                <button type="button" onclick="switchLoginRole('user')" id="roleBtnUser" class="flex-1 py-2 text-xs font-bold rounded-xl transition bg-brand-primary text-white shadow">
+                    <i class="fa-solid fa-user mr-1"></i> User
+                </button>
+                <button type="button" onclick="switchLoginRole('admin')" id="roleBtnAdmin" class="flex-1 py-2 text-xs font-bold rounded-xl transition text-brand-dark hover:text-brand-primary">
+                    <i class="fa-solid fa-user-gear mr-1"></i> Admin
+                </button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-brand-dark mb-1">Name / Email</label>
+                    <div class="relative">
+                        <input type="text" id="loginUsername" required placeholder="Enter username or email..." class="w-full bg-brand-light/20 border border-brand-medium/30 rounded-xl px-4 py-2.5 pl-10 text-xs font-semibold text-brand-dark focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20">
+                        <i class="fa-solid fa-user absolute left-3 top-3 text-brand-medium text-xs"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-dark mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-brand-light/20 border border-brand-medium/30 rounded-xl px-4 py-2.5 pl-10 text-xs font-semibold text-brand-dark focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20">
+                        <i class="fa-solid fa-lock absolute left-3 top-3 text-brand-medium text-xs"></i>
+                    </div>
+                </div>
+
+                <div id="adminKeyContainer" class="transition-all duration-300 opacity-50 pointer-events-none bg-brand-light/10 p-3 rounded-2xl border border-dashed border-brand-medium/40">
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-xs font-bold text-brand-dark">Admin Security Key</label>
+                        <span id="adminKeyBadge" class="text-[10px] bg-gray-200 text-gray-600 font-bold px-2 py-0.5 rounded-full">Admin Only</span>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="loginAdminKey" placeholder="••••••••" class="w-full bg-white border border-brand-medium/30 rounded-xl px-4 py-2.5 pl-10 text-xs font-semibold text-brand-dark focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20">
+                        <i class="fa-solid fa-key absolute left-3 top-3 text-brand-cyan text-xs"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-primary to-brand-dark text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 transition text-xs flex items-center justify-center gap-2 mt-3">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span id="loginSubmitBtnText">Log In as User</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-brand-dark text-brand-aqua px-5 py-3 rounded-2xl shadow-2xl border border-brand-cyan/50 flex items-center gap-3 transform translate-y-20 opacity-0 transition duration-300">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-brand-cyan text-lg"></i>
+        <span id="toastMessage" class="text-sm font-bold">Notification</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom-bg bg-brand-dark/95 backdrop-blur-md text-white border-t border-brand-primary/40 mt-16 relative overflow-hidden">
+        
+        <!--<div class="absolute pointer-events-none z-[-1] bg-no-repeat transition-all duration-300" style="background-image: url('/GSAssets/2x/Asset\ 1\ .png'); left: 0px ; top: 0px; width: 1550px; height: 1550px; background-size: contain; opacity: 0.15; transform: rotate(0deg);"></div>-->
+
+        <div class="absolute pointer-events-none z-[-1] bg-no-repeat transition-all duration-300" style="background-image: url('/GSAssets/Asset\ 2\ .png'); left: -220px ; top: -300px; width: 1900px; height: 1900px; background-size: contain; opacity: 0.25; transform: rotate(0deg);"></div>
+
+
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10 ">
+            <div class="grid pt-2 grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('all')">
+                        <div class="h-10 flex items-center justify-center">
+                            <img src="/GSAssets/GLOW SHILL LOGO.png" alt="GLOW SHELL LOGO" 
+                                 class="h-full w-auto object-contain transition duration-300 ">
+                        </div>
+                        <span class="text-2xl font-lobster-custom font-black tracking-wide px-2 text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-light to-brand-aqua">
+                            GLOW SHELL
+                        </span>
+                    </div>
+                    <p class="text-xs text-brand-light/80 leading-relaxed">
+                        Your luxury destination for high-end accessories and modern jewelry crafted for every occasion.
+                    </p>
+                    <div class="flex items-center gap-3 text-brand-light pt-2">
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-brand-aqua mb-4 border-l-2 border-brand-cyan pl-2">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-brand-light">
+                        <li><a href="#" class="hover:text-brand-cyan transition">Home</a></li>
+                        <li><a href="#categories-section" class="hover:text-brand-cyan transition">Browse Categories</a></li>
+                        <li><a href="#product-grid" class="hover:text-brand-cyan transition">Latest Products</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition">Offers & Discounts</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-brand-aqua mb-4 border-l-2 border-brand-cyan pl-2">Categories</h4>
+                    <ul class="space-y-2 text-xs text-brand-light">
+                        <li><a href="javascript:filterCategory('necklaces')" class="hover:text-brand-cyan transition">Necklaces & Chains</a></li>
+                        <li><a href="javascript:filterCategory('rings')" class="hover:text-brand-cyan transition">Rings & Sets</a></li>
+                        <li><a href="javascript:filterCategory('bracelets')" class="hover:text-brand-cyan transition">Luxury Bracelets</a></li>
+                        <li><a href="javascript:filterCategory('watches')" class="hover:text-brand-cyan transition">Elegant Watches</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-brand-aqua mb-4 border-l-2 border-brand-cyan pl-2">Newsletter</h4>
+                    <p class="text-xs text-brand-light/80 mb-3">Subscribe to get 10% OFF your first order</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email address" class="bg-brand-primary/30 text-white text-xs px-3 py-2 rounded-l-xl focus:outline-none border border-brand-medium/30 w-full">
+                        <button class="bg-brand-cyan text-brand-dark font-bold text-xs px-4 rounded-r-xl hover:bg-brand-aqua transition">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-brand-primary/30 flex items-center justify-center text-center text-xs text-brand-light/70">
+                <div>© 2026 GLOW SHELL. All rights reserved</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/201001486057" target="_blank" title="Contact Us" 
+       class="fixed bottom-6 right-10 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition duration-300 transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script src="shop.js"></script>
+</body>
+</html>

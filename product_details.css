@@ -1,0 +1,51 @@
+/* =============================================
+   Glow Shell - Product Details Page Styles
+   ============================================= */
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #fcfbfe;
+    color: #1E102F;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #DDD1E6;
+}
+::-webkit-scrollbar-thumb {
+    background: #623D91;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #1E102F;
+}
+
+.glass-nav {
+    background: rgba(55, 31, 80, 0.92); /* بنفسجي ليلي غامق جداً متناسق مع اللوجو */
+    backdrop-filter: blur(12px);
+}
+
+.font-lobster-custom {
+    font-family: 'Lobster', cursive;
+}
+
+.cyan-glow {
+    box-shadow: 0 0 18px rgba(25, 185, 227, 0.4);
+}
+
+.product-card {
+    transition: all 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px -5px rgba(98, 61, 145, 0.25);
+}
+
+.thumb-btn.active {
+    border-color: #623D91;
+    box-shadow: 0 0 0 2px rgba(98, 61, 145, 0.3);
+}

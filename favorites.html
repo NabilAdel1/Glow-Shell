@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - GLOW SHELL</title>
+    <link rel="icon" type="image/png" href="/GSAssets/GLOW SHILL LOGO.png">
+    <link rel="stylesheet" href="shop.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Lobster&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#3C2559',
+                            primary: '#623D91',
+                            medium: '#A78ABF',
+                            light: '#DDD1E6',
+                            cyan: '#19B9E3',
+                            aqua: '#7FEAFF'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        lobster: ['Lobster', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-cairo bg-[#fcfbfe] text-brand-dark">
+
+    <div>
+        <!-- Main Navigation Bar -->
+        <nav class="sticky top-0 z-40 glass-nav text-white shadow-lg border-b border-brand-medium/20 bg-brand-dark/95 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="h-10 flex items-center justify-center">
+                            <img src="/GSAssets/GLOW SHILL LOGO.png" alt="GLOW SHELL LOGO" 
+                                 class="h-full w-auto object-contain transition duration-300">
+                        </div>
+                        <span class="text-2xl font-lobster-custom font-black tracking-wide px-2 text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-light to-brand-aqua">
+                            GLOW SHELL
+                        </span>
+                    </a>
+
+                    <!-- Navigation Action Icons -->
+                    <div class="flex items-center gap-4 sm:gap-6">
+                        
+
+                        <!-- Wishlist Icon (Current Page) -->
+                        <a href="favorites.html" class="relative p-2 text-brand-cyan transition duration-300">
+                            <i class="fa-solid fa-heart text-2xl"></i>
+                            <span id="wishlistBadge" class="absolute -top-1 -right-1 bg-red-500 text-white font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                        </a>
+
+                        <!-- Cart Icon -->
+                        <button onclick="toggleCartDrawer()" class="relative p-2 text-white/90 hover:text-brand-cyan transition duration-300">
+                            <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                            <span id="cartBadge" class="absolute -top-1 -right-1 bg-brand-cyan text-brand-dark font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                        </button>
+
+
+                        <!-- Back to Store -->
+                        <a href="index.html" class="hidden sm:flex items-center gap-2 text-xs font-bold text-brand-light hover:text-brand-cyan transition bg-white/10 px-4 py-2 rounded-full border border-white/20">
+                            <i class="fa-solid fa-store"></i> Back to Shop
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN FAVORITES CONTENT -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Breadcrumb & Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-light pb-6 mb-8 gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-brand-medium font-bold mb-2">
+                        <a href="index.html" class="hover:text-brand-primary transition">Home</a>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span class="text-brand-primary">Wishlist</span>
+                    </div>
+                    <h1 class="text-3xl font-black text-brand-dark flex items-center gap-3">
+                        My Favorite Items 💜
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="moveAllToCart()" id="addAllBtn" class="bg-gradient-to-r from-brand-primary to-brand-dark hover:brightness-110 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition shadow flex items-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i> Add All to Cart
+                    </button>
+                    <button onclick="clearWishlist()" id="clearAllBtn" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i> Clear Wishlist
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid Container -->
+            <div id="favoritesContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Dynamically filled by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyWishlistState" class="hidden text-center py-20 bg-white rounded-3xl border border-brand-light shadow-sm p-8 my-8">
+                <div class="w-24 h-24 bg-red-50 text-red-400 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <h2 class="text-2xl font-black text-brand-dark mb-2">Your Wishlist is Empty!</h2>
+                <p class="text-sm text-brand-medium max-w-md mx-auto mb-6 font-semibold">You haven't saved any items to your wishlist yet. Explore our luxury collection and pick your favorite pieces.</p>
+                <a href="index.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-cyan to-brand-aqua text-brand-dark font-extrabold px-8 py-3.5 rounded-full transition shadow-lg hover:brightness-105 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-bag-shopping"></i> Browse Products Now
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Shopping Cart Drawer Modal -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden transition-opacity duration-300">
+        <div class="absolute inset-0 bg-brand-dark/60 backdrop-blur-sm" onclick="toggleCartDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pr-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between border-l border-brand-light">
+                <div class="p-6 bg-brand-dark text-white flex justify-between items-center border-b border-brand-primary/30">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bag-shopping text-brand-cyan text-xl"></i>
+                        <h3 class="text-lg font-bold">Your Shopping Cart</h3>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="text-brand-light hover:text-brand-aqua text-xl transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+                <div class="p-6 bg-brand-light/30 border-t border-brand-light space-y-4">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-brand-dark/70 font-semibold">Subtotal:</span>
+                        <span id="cartSubtotal" class="font-extrabold text-brand-dark text-lg">0 EGP</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm text-green-600">
+                        <span class="font-semibold">Shipping:</span>
+                        <span class="font-bold">Free</span>
+                    </div>
+                    <div class="border-t border-brand-medium/30 pt-3 flex justify-between items-center">
+                        <span class="font-extrabold text-brand-dark text-base">Total:</span>
+                        <span id="cartTotal" class="font-black text-brand-primary text-xl">0 EGP</span>
+                    </div>
+                    
+                    <button onclick="checkout()" class="w-full bg-gradient-to-r from-brand-cyan to-brand-primary text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-credit-card"></i> Checkout Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-brand-dark text-brand-aqua px-5 py-3 rounded-2xl shadow-2xl border border-brand-cyan/50 flex items-center gap-3 transform translate-y-20 opacity-0 transition duration-300">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-brand-cyan text-lg"></i>
+        <span id="toastMessage" class="text-sm font-bold">Action completed successfully</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom-bg bg-brand-dark/95 backdrop-blur-md text-white border-t border-brand-primary/40 mt-16 relative overflow-hidden">
+        
+        <div class="absolute pointer-events-none z-[-1] bg-no-repeat transition-all duration-300" style="background-image: url('/GSAssets/Asset\ 2\ .png'); left: -220px ; top: -300px; width: 1900px; height: 1900px; background-size: contain; opacity: 0.25; transform: rotate(0deg);"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid pt-2 grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('all')">
+                        <div class="h-10 flex items-center justify-center">
+                            <img src="/GSAssets/GLOW SHILL LOGO.png" alt="GLOW SHELL LOGO" 
+                                 class="h-full w-auto object-contain transition duration-300 ">
+                        </div>
+                        <span class="text-2xl font-lobster-custom font-black tracking-wide px-2 text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-light to-brand-aqua">
+                            GLOW SHELL
+                        </span>
+                    </div>
+                    <p class="text-xs text-brand-light/80 leading-relaxed">
+                        Your luxury destination for high-end accessories and modern jewelry crafted for every occasion.
+                    </p>
+                    <div class="flex items-center gap-3 text-brand-light pt-2">
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-brand-primary/40 flex items-center justify-center hover:bg-brand-cyan hover:text-brand-dark transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-brand-aqua mb-4 border-l-2 border-brand-cyan pl-2">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-brand-light">
+                        <li><a href="#" class="hover:text-brand-cyan transition">Home</a></li>
+                        <li><a href="#categories-section" class="hover:text-brand-cyan transition">Browse Categories</a></li>
+                        <li><a href="#product-grid" class="hover:text-brand-cyan transition">Latest Products</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition">Offers & Discounts</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-brand-aqua mb-4 border-l-2 border-brand-cyan pl-2">Categories</h4>
+                    <ul class="space-y-2 text-xs text-brand-light">
+                        <li><a href="javascript:filterCategory('necklaces')" class="hover:text-brand-cyan transition">Necklaces & Chains</a></li>
+                        <li><a href="javascript:filterCategory('rings')" class="hover:text-brand-cyan transition">Rings & Sets</a></li>
+                        <li><a href="javascript:filterCategory('bracelets')" class="hover:text-brand-cyan transition">Luxury Bracelets</a></li>
+                        <li><a href="javascript:filterCategory('watches')" class="hover:text-brand-cyan transition">Elegant Watches</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-brand-aqua mb-4 border-l-2 border-brand-cyan pl-2">Newsletter</h4>
+                    <p class="text-xs text-brand-light/80 mb-3">Subscribe to get 10% OFF your first order</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email address" class="bg-brand-primary/30 text-white text-xs px-3 py-2 rounded-l-xl focus:outline-none border border-brand-medium/30 w-full">
+                        <button class="bg-brand-cyan text-brand-dark font-bold text-xs px-4 rounded-r-xl hover:bg-brand-aqua transition">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-brand-primary/30 flex items-center justify-center text-center text-xs text-brand-light/70">
+                <div>© 2026 GLOW SHELL. All rights reserved</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Favorites Script -->
+    <script>
+        let products = [];
+        let wishlist = [];
+        let cart = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadInitialData();
+            renderFavorites();
+            updateCartUI();
+        });
+
+        function loadInitialData() {
+            // Load products
+            const savedProducts = localStorage.getItem('glowshell_products');
+            if (savedProducts) {
+                try { products = JSON.parse(savedProducts); } catch(e) { products = []; }
+            }
+
+            // Load wishlist
+            const savedWishlist = localStorage.getItem('glowshell_wishlist');
+            if (savedWishlist) {
+                try { wishlist = JSON.parse(savedWishlist); } catch(e) { wishlist = []; }
+            }
+
+            // Load cart
+            const savedCart = localStorage.getItem('glowshell_cart');
+            if (savedCart) {
+                try { cart = JSON.parse(savedCart); } catch(e) { cart = []; }
+            }
+
+            updateWishlistBadge();
+        }
+
+        function saveWishlist() {
+            localStorage.setItem('glowshell_wishlist', JSON.stringify(wishlist));
+            updateWishlistBadge();
+        }
+
+        function saveCart() {
+            localStorage.setItem('glowshell_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateWishlistBadge() {
+            const badge = document.getElementById('wishlistBadge');
+            if (badge) badge.innerText = wishlist.length;
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favoritesContainer');
+            const emptyState = document.getElementById('emptyWishlistState');
+            const addAllBtn = document.getElementById('addAllBtn');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+
+            const favoriteProducts = products.filter(p => wishlist.includes(p.id));
+
+            if (!container) return;
+
+            if (favoriteProducts.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                if(addAllBtn) addAllBtn.classList.add('hidden');
+                if(clearAllBtn) clearAllBtn.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            if(addAllBtn) addAllBtn.classList.remove('hidden');
+            if(clearAllBtn) clearAllBtn.classList.remove('hidden');
+
+            container.innerHTML = favoriteProducts.map(p => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-brand-light shadow-md hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div class="relative overflow-hidden aspect-square block">
+                        <a href="product_details.html?id=${p.id}">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </a>
+                        ${p.badge ? `<span class="absolute top-3 left-3 bg-brand-primary text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow">${p.badge}</span>` : ''}
+                        
+                        <button onclick="removeFromWishlist(${p.id})" title="Remove from wishlist" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-red-50 text-red-500 flex items-center justify-center transition shadow">
+                            <i class="fa-solid fa-heart text-base"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <span class="text-[10px] text-brand-medium font-bold uppercase tracking-wider">${p.category}</span>
+                            <a href="product_details.html?id=${p.id}" class="hover:text-brand-primary transition">
+                                <h3 class="text-sm font-bold text-brand-dark line-clamp-1 mt-0.5">${p.name}</h3>
+                            </a>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-brand-light/50">
+                            <div>
+                                <span class="text-base font-black text-brand-primary">${p.price} EGP</span>
+                                ${p.oldPrice ? `<span class="text-xs text-gray-400 line-through block">${p.oldPrice} EGP</span>` : ''}
+                            </div>
+                            <button onclick="addToCartFromWishlist(${p.id})" class="bg-brand-dark hover:bg-brand-primary text-white px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-bag-shopping text-brand-cyan"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeFromWishlist(productId) {
+            wishlist = wishlist.filter(id => id !== productId);
+            saveWishlist();
+            renderFavorites();
+            showToast("Removed from wishlist");
+        }
+
+        function clearWishlist() {
+            if (confirm("Are you sure you want to clear your wishlist?")) {
+                wishlist = [];
+                saveWishlist();
+                renderFavorites();
+                showToast("Wishlist cleared");
+            }
+        }
+
+        function addToCartFromWishlist(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+
+            saveCart();
+            showToast(`Added "${prod.name}" to your cart!`);
+        }
+
+        function moveAllToCart() {
+            const favoriteProducts = products.filter(p => wishlist.includes(p.id));
+            if (favoriteProducts.length === 0) return;
+
+            favoriteProducts.forEach(prod => {
+                const existing = cart.find(item => item.id === prod.id);
+                if (existing) {
+                    existing.qty++;
+                } else {
+                    cart.push({ ...prod, qty: 1 });
+                }
+            });
+
+            saveCart();
+            showToast("All items moved to shopping cart 🛒");
+        }
+
+        // Cart Drawer Operations
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            const container = document.getElementById('cartItemsContainer');
+            const subtotalElem = document.getElementById('cartSubtotal');
+            const totalElem = document.getElementById('cartTotal');
+
+            let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            if (cartBadge) cartBadge.innerText = totalQty;
+            if (subtotalElem) subtotalElem.innerText = `${totalPrice} EGP`;
+            if (totalElem) totalElem.innerText = `${totalPrice} EGP`;
+
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-400 font-bold py-10">Your cart is currently empty</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100">
+                    <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover">
+                    <div class="flex-1">
+                        <h4 class="text-xs font-bold text-brand-dark line-clamp-1">${item.name}</h4>
+                        <span class="text-xs font-black text-brand-primary">${item.price} EGP × ${item.qty}</span>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-500 text-xs font-bold hover:text-red-700">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast("Your cart is empty!", "warning");
+                return;
+            }
+
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const newOrder = {
+                id: orderId,
+                name: "Store Customer",
+                phone: "01000000000",
+                email: "customer@glowshell.com",
+                amount: totalAmount,
+                date: new Date().toISOString().split('T')[0],
+                status: "Pending",
+                items: cart
+            };
+
+            let existingOrders = [];
+            try {
+                existingOrders = JSON.parse(localStorage.getItem('glowshell_orders')) || [];
+            } catch(e) { existingOrders = []; }
+
+            existingOrders.unshift(newOrder);
+            localStorage.setItem('glowshell_orders', JSON.stringify(existingOrders));
+
+            showToast(`Order ${orderId} submitted successfully!`);
+            cart = [];
+            saveCart();
+            toggleCartDrawer();
+        }
+
+        function showToast(message, type = "success") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            if (!toast || !toastMsg) return;
+
+            toastMsg.innerText = message;
+            if (type === "warning") {
+                toastIcon.className = "fa-solid fa-triangle-exclamation text-amber-400 text-lg";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-check text-brand-cyan text-lg";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+/* =========================================================
+   home.css
+   كل ستايلات صفحة LUMIÈRE الرئيسية (index.html)
+   تم دمج common.css هنا بالكامل مع home.css الأصلي
+   ========================================================= */
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #fcfbfe;
+    color: #3C2559;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #DDD1E6;
+}
+::-webkit-scrollbar-thumb {
+    background: #623D91;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3C2559;
+}
+
+/* Glassmorphism utility - يستخدم في الـ Navigation Bar */
+.glass-nav {
+    background: rgba(20, 15, 35, 0.92); /* بنفسجي ليلي غامق جداً متناسق مع اللوجو */
+    backdrop-filter: blur(12px);
+}
+
+/* Product Card Glow - يستخدم في شبكة المنتجات */
+.product-card {
+    transition: all 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px -5px rgba(98, 61, 145, 0.25);
+}
+
+/* Circle Category Hover Effect */
+.category-circle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.category-circle:hover {
+    transform: translateY(-6px) scale(1.05);
+}
+.category-circle:hover img {
+    transform: scale(1.1);
+}
+
+/* Hero Banner Gradient */
+.hero-gradient {
+    background: linear-gradient(135deg, #3C2559 0%, #623D91 50%, #A78ABF 100%);
+}
+
+.cyan-glow {
+    box-shadow: 0 0 15px rgba(127, 234, 255, 0.6);
+}
+
+/* 
+   ========================================================================
+   ملاحظات توضيحية (NOTE): تأثير خلفية الصورة المدمجة مع التلاشي (Dissolve)
+   ========================================================================
+   1. .hero-bg-image-container: تجعل الصورة تبدأ من الخلفية بالجهة اليسرى.
+   2. .dissolve-mask: تستخدم CSS Masking لتلاشي أطراف الصورة ناعماً من ناحية الكلام (اليمين)
+      ومن الأطراف العلوية والسفلية، لتظل واضحة من جانبها وتندمج بانسجام مع لون الهيرو.
+*/
+/* نقل حاوية الصورة إلى الجانب الأيمن */
+.hero-bg-image-container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 12;         /* تغيرت من left: 0 إلى right: 0 لتصبح على اليمين */
+    width: 100%;       /* يمكنك زيادة أو تقليل النسبة المئوية لتحكم في مساحة عرض الصورة */
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+    /* transform: translate(س، ص); */
+    /* الرقم الأول يمين/شمال | الرقم الثاني فوق/تحت */
+    transform: translate(160px, 0px);
+}
+
+.hero-bg-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* transform: translate(س، ص); */
+    /* الرقم الأول يمين/شمال | الرقم الثاني فوق/تحت */
+    transform: translate(80px, 0px);
+}
+
+/* 
+   ========================================================================
+   التحكم في تدرج وشفافية الأطراف (Dissolve Mask Gradient)
+   ========================================================================
+   - لتغيير اتجاه التلاشي: التلاشي من اليسار (الجهة المجاورة للنص) إلى اليمين.
+   - النسبة الأولى (0%): تضمن أن البداية من اليسار شفافة تماماً rgba(0,0,0,0).
+   - النسبة الثانية (40%): تدرج الشفافية حتى تصبح الصورة واضحة.
+   - النسبة الثالثة (70%): النقطة الأكثر وضوحاً وحفظاً للظهور الكامل rgba(0,0,0,1).
+   - النسبة الرابعة (100%): تلاشي خفيف عند حافة الشاشة اليمنى.
+*/
+.dissolve-mask {
+    /* قناع التلاشي الأفقي (من اليسار الشفاف إلى اليمين الواضح) والقناع الرأسي (من الأعلى للأسفل) */
+    mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%),
+                linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+    mask-composite: intersect;
+
+    -webkit-mask-image: -webkit-linear-gradient(right, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 30%, rgba(0,0,0,1) 75%, rgba(0, 0, 0, 0) 100%),
+                        -webkit-linear-gradient(top, rgb(0, 0, 0) 100%, rgba(0,0,0,1) 100%, rgba(0,0,0,1) 100%, rgb(0, 0, 0) 100%);
+    -webkit-mask-composite: source-in;
+}
+
+
+
+
+/* خط للعنوان الرئيسي فقط */
+h1 {
+    font-family: 'Lobster', cursive;
+}
+
+/* خط لفقرة أو كلمة معينة */
+.custom-text {
+    font-family: 'Cairo', sans-serif;
+}
+
+.lobster-regular {
+  font-family: "Lobster", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.font-lobster-custom {
+    font-family: 'Lobster', cursive;
+}
+
+/* ==========================================
+   Category Items Styles (Blur & Active State)
+   ========================================== */
+
+/* حالة الصور الضبابية الافتراضية */
+.category-item img {
+    filter: blur(2px);
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+/* عند مرور الماوس أو عند النقر واختيار الفئة */
+.category-item:hover img,
+.category-item.active img {
+    filter: blur(0px);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* حالة النصوص السفلية */
+.category-item span {
+    color: #6b7280;
+    transition: all 0.3s ease;
+}
+
+.category-item:hover span,
+.category-item.active span {
+    color: var(--brand-primary, #8b5cf6);
+}
+
+/* حالة آيقونة قسم All */
+.category-item .icon-box {
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.category-item:hover .icon-box,
+.category-item.active .icon-box {
+    opacity: 1;
+}
+
+/* ==========================================
+   Category Circle - Blur & Active Blue Glow Effect
+   (تأثير البلور الافتراضي + هالة الجلو الأزرق عند التفعيل)
+   يتم إضافة كلاس .active على الدائرة (.category-circle) من ملف shop.js
+   داخل دالة renderCategories() عند اختيار القسم عبر filterCategory()
+   ========================================== */
+
+/* توسيع تأثير البلور الافتراضي ليشمل أيقونة قسم All (icon-box) تماماً مثل باقي صور الأقسام */
+.category-item .icon-box {
+    filter: blur(2px);
+}
+
+.category-item:hover .icon-box,
+.category-item.active .icon-box {
+    filter: blur(0px);
+}
+
+/* الحالة الافتراضية لأي دائرة قسم: بلور خفيف واضح + شفافية بسيطة */
+.category-circle {
+    filter: blur(2px);
+    opacity: 0.6;
+}
+
+/* عند الهوفر: يقل الـ Blur تدريجياً بفضل الـ transition-all الموجودة أصلاً على العنصر */
+.category-circle:hover {
+    filter: blur(0.5px);
+    opacity: 0.9;
+}
+
+/* عند التفعيل (كلاس .active): إزالة الـ Blur نهائياً + وضوح كامل 100% + هالة Glow زرقاء
+   باستخدام لون brand-cyan (#19B9E3) من نفس الـ color palette الخاصة بالموقع */
+.category-circle.active {
+    filter: blur(0px) !important;
+    opacity: 1 !important;
+    box-shadow: 0 0 0 3px rgba(25, 185, 227, 0.45), 0 0 22px 6px rgba(25, 185, 227, 0.65);
+}
+
+/* حتى لو تم عمل هوفر على الدائرة النشطة، تبقى صافية 100% بدون أي بلور */
+.category-circle.active:hover {
+    filter: blur(0px) !important;
+    opacity: 1 !important;
+}
+
+/* ضمان وضوح الصورة أو الأيقونة الداخلية بالكامل عند تفعيل الدائرة المحيطة بها */
+.category-circle.active img,
+.category-circle.active .icon-box {
+    filter: blur(0px) !important;
+    opacity: 1 !important;
+}
+

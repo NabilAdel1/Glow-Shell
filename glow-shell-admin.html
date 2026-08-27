@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم Glow Shell</title>
+<link rel="stylesheet" href="glow-shell-admin.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                brand: { dark: '#1E102F', primary: '#623D91', medium: '#A78ABF', light: '#DDD1E6', cyan: '#19B9E3', aqua: '#7FEAFF', accent: '#D946EF' }
+            },
+            fontFamily: { cairo: ['Cairo', 'sans-serif'], lobster: ['Lobster', 'cursive'] }
+        }
+    }
+}
+</script>
+</head>
+<body class="min-h-screen bg-[#F7F5FA]">
+
+<!-- العنصر المخفي الخاص بتغيير صورة التصنيف الرئيسي من داخل كروت التصنيفات -->
+<input type="file" id="changeCatImageInput" accept="image/*" class="hidden" onchange="handleChangeCatImageSelected(event)">
+
+<div class="flex h-screen overflow-hidden">
+
+    <!-- ============ Sidebar ============ -->
+    <aside id="adminSidebar" class="admin-sidebar w-64 flex-shrink-0 glass-nav text-white flex flex-col justify-between md:relative">
+        <div>
+            <div class="flex items-center justify-between px-7 h-20 border-b border-white/10">
+                <div class="flex flex-col items-start">
+                    <span class="text-xl font-lobster-custom tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-light to-brand-aqua inline-block leading-normal py-1 px-1">GLOW SHELL</span>
+                    <span class="text-[10px] text-brand-light/70 font-bold -mt-1 px-1">لوحة التحكم</span>
+                </div>
+                <div class="h-10 flex items-center px-2 justify-center">
+                    <img src="/GSAssets/GLOW SHILL LOGO.png" alt="Logo" class="h-full w-auto object-contain max-h-10">
+                </div>
+            </div>
+
+            <nav class="py-4 space-y-1">
+                <button id="nav-dashboard" onclick="switchTab('dashboard')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i> الرئيسية
+                </button>
+                <button id="nav-products" onclick="switchTab('products')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-box-open w-5 text-center"></i> المنتجات
+                </button>
+                <button id="nav-categories" onclick="switchTab('categories')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-layer-group w-5 text-center"></i> التصنيفات
+                </button>
+                <button id="nav-orders" onclick="switchTab('orders')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-receipt w-5 text-center"></i> الطلبات
+                </button>
+                <button id="nav-customers" onclick="switchTab('customers')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-users w-5 text-center"></i> العملاء
+                </button>
+                <button id="nav-storefront" onclick="switchTab('storefront')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-store w-5 text-center"></i> الواجهة
+                </button>
+                <button id="nav-settings" onclick="switchTab('settings')" class="sidebar-link w-full flex items-center gap-3 px-5 py-3 text-sm font-bold text-brand-light/90">
+                    <i class="fa-solid fa-gear w-5 text-center"></i> الإعدادات
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-white/10">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-full bg-brand-primary/40 flex items-center justify-center text-brand-cyan"><i class="fa-solid fa-user-shield"></i></div>
+                <div>
+                    <div class="text-xs font-bold">Admin User</div>
+                    <div class="text-[10px] text-brand-light/60">مدير النظام</div>
+                </div>
+            </div>
+            <button onclick="logoutAdmin()" class="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-brand-light text-xs font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-power-off"></i> تسجيل الخروج
+            </button>
+        </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+        <!-- Header -->
+        <header class="h-20 bg-white border-b border-brand-light flex items-center justify-between px-4 sm:px-6 flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileSidebar()" class="md:hidden text-brand-dark text-xl"><i class="fa-solid fa-bars"></i></button>
+                <h1 id="pageTitle" class="text-lg font-black text-brand-dark">الرئيسية</h1>
+            </div>
+
+            <div class="hidden md:flex flex-1 max-w-sm mx-8 relative">
+                <input type="text" placeholder="بحث سريع عن منتج أو SKU..." onkeydown="if(event.key==='Enter') headerSearch(this.value)"
+                       class="w-full bg-brand-light/30 text-brand-dark placeholder-brand-medium text-sm rounded-full py-2.5 pr-11 pl-4 border border-brand-light focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-3 text-brand-medium"></i>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="relative text-brand-dark/80 hover:text-brand-primary transition text-lg">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notifBadge" class="absolute -top-2 -left-2 bg-brand-cyan text-brand-dark font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <div class="hidden sm:flex items-center gap-2 pl-4 border-r border-brand-light pr-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-bold text-brand-dark">متصل الآن</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+
+            <!-- =============== DASHBOARD =============== -->
+            <section id="tab-dashboard" class="tab-panel">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="kpi-card bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-medium">إجمالي المبيعات (هذا الشهر)</span>
+                            <div class="w-9 h-9 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center"><i class="fa-solid fa-sack-dollar"></i></div>
+                        </div>
+                        <div id="kpiMonthlySales" class="text-2xl font-black text-brand-dark">0 EGP</div>
+                        <span id="kpiSalesChange" class="text-xs font-bold text-emerald-600">+0%</span>
+                    </div>
+                    <div class="kpi-card bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-medium">إجمالي الطلبات</span>
+                            <div class="w-9 h-9 rounded-xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center"><i class="fa-solid fa-receipt"></i></div>
+                        </div>
+                        <div id="kpiTotalOrders" class="text-2xl font-black text-brand-dark">0</div>
+                        <span class="text-xs font-bold text-brand-medium">طلب مسجل</span>
+                    </div>
+                    <div class="kpi-card bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-medium">إجمالي المنتجات</span>
+                            <div class="w-9 h-9 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center"><i class="fa-solid fa-box-open"></i></div>
+                        </div>
+                        <div id="kpiTotalProducts" class="text-2xl font-black text-brand-dark">0</div>
+                        <span class="text-xs font-bold text-brand-medium">في المخزن</span>
+                    </div>
+                    <div class="kpi-card bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-medium">مخزون منخفض</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        </div>
+                        <div id="kpiLowStock" class="text-2xl font-black text-brand-dark">0</div>
+                        <span class="text-xs font-bold text-amber-600">يحتاج متابعة</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                        <h3 class="text-sm font-black text-brand-dark mb-3">المبيعات والطلبات حسب القسم</h3>
+                        <div class="h-64"><canvas id="categoryBarChart"></canvas></div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                        <h3 class="text-sm font-black text-brand-dark mb-3">اتجاه المبيعات خلال العام</h3>
+                        <div class="h-64"><canvas id="monthlyLineChart"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-brand-light p-5 shadow-sm">
+                    <h3 class="text-sm font-black text-brand-dark mb-3">أكثر المنتجات مبيعاً</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right admin-table">
+                            <thead><tr class="border-b-2 border-brand-light text-[11px] text-brand-medium font-black">
+                                <th class="py-2 px-3">المنتج</th><th class="py-2 px-3">القسم</th><th class="py-2 px-3">الكمية المباعة</th><th class="py-2 px-3">إجمالي المبيعات</th>
+                            </tr></thead>
+                            <tbody id="topProductsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============== PRODUCTS =============== -->
+            <section id="tab-products" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-brand-light p-5 shadow-sm mb-4">
+                    <div class="flex flex-wrap items-center gap-3 justify-between">
+                        <div class="flex flex-wrap items-center gap-3 flex-1">
+                            <input id="productSearchInput" type="text" placeholder="بحث بالاسم أو SKU..." oninput="renderProductsTable()"
+                                   class="bg-brand-light/30 border border-brand-light rounded-xl px-4 py-2 text-xs font-semibold focus:outline-none focus:border-brand-cyan min-w-[180px]">
+                            <select id="productCategoryFilter" onchange="renderProductsTable()" class="bg-brand-light/30 border border-brand-light rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none"></select>
+                            <select id="productStockFilter" onchange="renderProductsTable()" class="bg-brand-light/30 border border-brand-light rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none">
+                                <option value="all">كل الحالات</option>
+                                <option value="in-stock">متوفر</option>
+                                <option value="low-stock">مخزون محدود</option>
+                                <option value="out-of-stock">نفد المخزون</option>
+                            </select>
+                        </div>
+                        <button onclick="openProductModal(null)" class="bg-gradient-to-r from-brand-primary to-brand-dark text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow hover:brightness-110 transition flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> إضافة منتج
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-brand-light p-5 shadow-sm mb-4">
+                    <h3 class="text-xs font-black text-brand-dark mb-3"><i class="fa-solid fa-percent text-brand-cyan"></i> خصم جماعي على قسم كامل</h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select id="bulkCategory" class="bg-brand-light/30 border border-brand-light rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none"></select>
+                        <input id="bulkPercent" type="number" min="1" max="99" placeholder="نسبة الخصم %" class="bg-brand-light/30 border border-brand-light rounded-xl px-3 py-2 text-xs font-semibold w-32 focus:outline-none">
+                        <button onclick="applyBulkDiscount()" class="bg-brand-cyan text-brand-dark font-bold text-xs px-5 py-2 rounded-xl hover:bg-brand-aqua transition">تطبيق الخصم</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-brand-light shadow-sm overflow-hidden">
+                    <div class="flex items-center justify-between p-4 border-b border-brand-light">
+                        <span class="text-xs font-bold text-brand-medium">قائمة المنتجات</span>
+                        <span id="productsCountLabel" class="text-xs font-black text-brand-primary">0 منتج</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+                        <table class="w-full text-right admin-table">
+                            <thead><tr class="border-b-2 border-brand-light text-[11px] text-brand-medium font-black">
+                                <th class="py-2 px-3">الصورة</th><th class="py-2 px-3">المنتج / SKU</th><th class="py-2 px-3">القسم الرئيسي / التصنيف الفرعي</th><th class="py-2 px-3">السعر</th><th class="py-2 px-3">الحالة</th><th class="py-2 px-3">إجراءات</th>
+                            </tr></thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============== CATEGORIES =============== -->
+            <section id="tab-categories" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-brand-light p-5 shadow-sm mb-6">
+                    <h3 class="text-sm font-black text-brand-dark mb-4"><i class="fa-solid fa-folder-plus text-brand-primary ml-1"></i> إدارة التصنيفات والأقسام</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- إضافة تصنيف رئيسي -->
+                        <div class="bg-brand-light/20 p-4 rounded-xl border border-brand-light/50">
+                            <label class="block text-xs font-bold text-brand-dark mb-2">إضافة تصنيف رئيسي جديد</label>
+                            <div class="flex flex-col gap-3">
+                                <input id="newCategoryName" type="text" placeholder="اسم التصنيف الرئيسي (مثال: Necklaces)" class="w-full bg-white border border-brand-light rounded-xl px-4 py-2 text-xs font-semibold focus:outline-none focus:border-brand-primary">
+                                
+                                <div class="flex items-center gap-3">
+                                    <label class="bg-white border border-brand-light rounded-xl px-4 py-2 text-xs font-bold text-brand-primary cursor-pointer hover:bg-brand-light/30 transition flex items-center gap-2">
+                                        <i class="fa-solid fa-image"></i> اختر صورة التصنيف
+                                        <input type="file" id="catFileInput" accept="image/*" class="hidden" onchange="handleCategoryImageSelect(event)">
+                                    </label>
+                                    <div id="catImagePreviewContainer" class="hidden flex items-center gap-2">
+                                        <img id="catImagePreview" src="" class="w-9 h-9 rounded-lg object-cover border border-brand-primary">
+                                        <span class="text-[10px] text-emerald-600 font-bold">تم اختيار الصورة</span>
+                                    </div>
+                                </div>
+
+                                <button onclick="addCategory()" class="bg-brand-primary text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:bg-brand-dark transition flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> إضافة تصنيف رئيسي
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- إضافة تصنيف فرعي مستقل -->
+                        <div class="bg-brand-cyan/10 p-4 rounded-xl border border-brand-cyan/20">
+                            <label class="block text-xs font-bold text-brand-dark mb-2">إضافة تصنيف فرعي / ستايل (مستقل)</label>
+                            <div class="flex gap-2">
+                                <input id="newSubCategoryName" type="text" placeholder="اسم التصنيف الفرعي (مثال: Vintage)" class="flex-1 bg-white border border-brand-light rounded-xl px-4 py-2 text-xs font-semibold focus:outline-none focus:border-brand-cyan">
+                                <button onclick="addStandaloneSubCategory()" class="bg-brand-cyan text-brand-dark font-bold text-xs px-4 py-2 rounded-xl hover:bg-brand-aqua transition shrink-0 flex items-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> إضافة فرعي
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قائمة التصنيفات الرئيسية -->
+                <div class="mb-6">
+                    <h4 class="text-xs font-black text-brand-dark mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-brand-primary"></i> التصنيفات الرئيسية
+                    </h4>
+                    <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- قائمة التصنيفات الفرعية المستقلة -->
+                <div>
+                    <h4 class="text-xs font-black text-brand-dark mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-tags text-brand-cyan"></i> التصنيفات الفرعية والستايلات المستقلة
+                    </h4>
+                    <div id="subCategoriesGrid" class="flex flex-wrap gap-3"></div>
+                </div>
+            </section>
+
+            <!-- =============== ORDERS =============== -->
+            <section id="tab-orders" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-brand-light shadow-sm overflow-hidden">
+                    <div class="flex items-center justify-between p-4 border-b border-brand-light">
+                        <span class="text-xs font-bold text-brand-medium">جميع الطلبات</span>
+                        <span id="ordersCountLabel" class="text-xs font-black text-brand-primary">0 طلب</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-[640px] overflow-y-auto">
+                        <table class="w-full text-right admin-table">
+                            <thead><tr class="border-b-2 border-brand-light text-[11px] text-brand-medium font-black">
+                                <th class="py-2 px-3">رقم الطلب</th><th class="py-2 px-3">العميل</th><th class="py-2 px-3">الهاتف</th><th class="py-2 px-3">المبلغ</th><th class="py-2 px-3">التاريخ</th><th class="py-2 px-3">الحالة</th>
+                            </tr></thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============== CUSTOMERS =============== -->
+            <section id="tab-customers" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-brand-light shadow-sm overflow-hidden">
+                    <div class="flex items-center justify-between p-4 border-b border-brand-light">
+                        <span class="text-xs font-bold text-brand-medium">العملاء (مستخرجة من الطلبات)</span>
+                        <span id="customersCountLabel" class="text-xs font-black text-brand-primary">0 عميل</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-[640px] overflow-y-auto">
+                        <table class="w-full text-right admin-table">
+                            <thead><tr class="border-b-2 border-brand-light text-[11px] text-brand-medium font-black">
+                                <th class="py-2 px-3">الاسم</th><th class="py-2 px-3">الهاتف</th><th class="py-2 px-3">البريد الإلكتروني</th><th class="py-2 px-3">عدد الطلبات</th><th class="py-2 px-3">إجمالي الإنفاق</th>
+                            </tr></thead>
+                            <tbody id="customersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============== STOREFRONT =============== -->
+            <section id="tab-storefront" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-brand-light p-6 shadow-sm max-w-2xl">
+                    <h3 class="text-sm font-black text-brand-dark mb-4">النصوص الترويجية للمتجر</h3>
+                    <form onsubmit="saveStorefrontSettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">عنوان البانر الرئيسي (Hero Title)</label>
+                            <input id="sfHeroTitle" type="text" class="w-full bg-brand-light/30 border border-brand-light rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-brand-cyan">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">الوصف الفرعي (Subtitle)</label>
+                            <textarea id="sfHeroSubtitle" rows="2" class="w-full bg-brand-light/30 border border-brand-light rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-brand-cyan"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">شريط الإعلانات (Announcement Bar)</label>
+                            <input id="sfAnnouncement" type="text" class="w-full bg-brand-light/30 border border-brand-light rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-brand-cyan">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">رقم الواتساب (بدون +)</label>
+                            <input id="sfWhatsapp" type="text" placeholder="201001486057" class="w-full bg-brand-light/30 border border-brand-light rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-brand-cyan">
+                        </div>
+                        <button type="submit" class="bg-gradient-to-r from-brand-primary to-brand-dark text-white font-extrabold text-xs px-6 py-3 rounded-xl shadow hover:brightness-110 transition">حفظ الإعدادات</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- =============== SETTINGS =============== -->
+            <section id="tab-settings" class="tab-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-2xl border border-brand-light p-6 shadow-sm">
+                        <h3 class="text-sm font-black text-brand-dark mb-2">النسخ الاحتياطي</h3>
+                        <p class="text-xs text-brand-medium font-semibold mb-4">تصدير أو استيراد كل بيانات المتجر (منتجات، طلبات، تصنيفات، فريق، إعدادات) كملف JSON.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="exportBackup()" class="bg-brand-dark text-white font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-brand-primary transition"><i class="fa-solid fa-download"></i> تصدير نسخة احتياطية</button>
+                            <label class="bg-brand-cyan text-brand-dark font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-brand-aqua transition cursor-pointer">
+                                <i class="fa-solid fa-upload"></i> استيراد نسخة احتياطية
+                                <input type="file" accept="application/json" onchange="importBackup(this)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-brand-light p-6 shadow-sm">
+                        <h3 class="text-sm font-black text-brand-dark mb-3">فريق العمل والصلاحيات</h3>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <input id="staffName" type="text" placeholder="اسم العضو" class="flex-1 min-w-[140px] bg-brand-light/30 border border-brand-light rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none">
+                            <select id="staffRole" class="bg-brand-light/30 border border-brand-light rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none">
+                                <option value="Admin">مدير (Admin)</option>
+                                <option value="Editor">محرر (Editor)</option>
+                            </select>
+                            <button onclick="addStaffMember()" class="bg-brand-primary text-white font-bold text-xs px-4 py-2 rounded-xl hover:bg-brand-dark transition">إضافة</button>
+                        </div>
+                        <table class="w-full text-right admin-table">
+                            <thead><tr class="border-b-2 border-brand-light text-[11px] text-brand-medium font-black">
+                                <th class="py-2 px-3">الاسم</th><th class="py-2 px-3">الصلاحية</th><th class="py-2 px-3"></th>
+                            </tr></thead>
+                            <tbody id="staffTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- Modal إضافة / تعديل منتج -->
+<div id="productModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 md:p-8 shadow-2xl relative my-8 max-h-[90vh] overflow-y-auto">
+        <button onclick="closeProductModal()" class="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        
+        <h3 id="modalTitle" class="text-2xl font-bold text-brand-dark mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-box-open text-brand-primary"></i> إضافة منتج جديد
+        </h3>
+
+        <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-6">
+            <input type="hidden" id="editProductId">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">اسم المنتج</label>
+                    <input type="text" id="prodName" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary" placeholder="مثال: قلادة ذهبية">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">السعر (EGP)</label>
+                    <input type="number" id="prodPrice" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary" placeholder="299">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">القسم الرئيسي</label>
+                    <select id="prodCategory" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">التصنيفات الفرعية / الستايلات (يمكنك اختيار أكثر من واحد)</label>
+                    <div id="prodStyleCheckboxes" class="flex flex-wrap gap-3 p-3 border border-gray-200 rounded-xl bg-gray-50 max-h-36 overflow-y-auto">
+                        <!-- سيتم توليد Checkboxes هنا تلقائياً -->
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">الكمية / الحالة</label>
+                    <select id="prodStock" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                        <option value="in-stock">متوفر (In Stock)</option>
+                        <option value="low-stock">مخزون محدود (Low Stock)</option>
+                        <option value="out-of-stock">نفد المخزون (Out of Stock)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- صور المنتج -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">صور المنتج</label>
+                <div id="dropZone" onclick="document.getElementById('imageFileInput').click()" 
+                     class="border-2 border-dashed border-gray-300 hover:border-brand-primary bg-brand-light/20 hover:bg-brand-light/40 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-brand-primary"></i>
+                    <p class="text-sm font-medium text-gray-700">اسحب الصور هنا وأفلتها، أو اضغط للاختيار من جهازك</p>
+                    <input type="file" id="imageFileInput" multiple accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                </div>
+
+                <div class="mt-4">
+                    <div id="imagePreviewContainer" class="flex flex-wrap gap-3 items-center">
+                        <button type="button" onclick="document.getElementById('imageFileInput').click()" 
+                                class="w-20 h-20 rounded-2xl border-2 border-dashed border-brand-primary/40 text-brand-primary flex flex-col items-center justify-center gap-1 hover:bg-brand-primary hover:text-white transition">
+                            <i class="fa-solid fa-plus text-xl"></i>
+                            <span class="text-[10px] font-bold">إضافة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">وصف المنتج</label>
+                <textarea id="prodDesc" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary" placeholder="اكتب تفاصيل المنتج هنا..."></textarea>
+            </div>
+
+            <div class="flex gap-3 justify-end pt-4 border-t">
+                <button type="button" onclick="closeProductModal()" class="px-6 py-2.5 rounded-xl border border-gray-300 text-gray-600 hover:bg-gray-50 transition font-medium">إلغاء</button>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-primary text-white hover:bg-brand-dark transition font-medium">حفظ المنتج</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-6 z-50 bg-brand-dark text-brand-aqua px-5 py-3 rounded-2xl shadow-2xl border border-brand-cyan/50 flex items-center gap-3 transform translate-y-20 opacity-0 transition duration-300">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-brand-cyan text-lg"></i>
+    <span id="toastMessage" class="text-sm font-bold">تم بنجاح</span>
+</div>
+
+<script src="glow-shell-admin.js"></script>
+</body>
+</html>

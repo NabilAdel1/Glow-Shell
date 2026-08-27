@@ -1,0 +1,73 @@
+/* =============================================
+   Glow Shell - Admin Dashboard Styles
+   لوحة تحكم Glow Shell
+   ============================================= */
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #F7F5FA;
+    color: #1E102F;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #DDD1E6; }
+::-webkit-scrollbar-thumb { background: #623D91; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #1E102F; }
+
+.font-lobster-custom { font-family: 'Lobster', cursive; }
+
+.glass-nav {
+    background: rgba(30, 16, 47, 0.96);
+    backdrop-filter: blur(12px);
+}
+
+.sidebar-link {
+    transition: all .2s ease;
+    border-right: 3px solid transparent;
+}
+[dir="rtl"] .sidebar-link { border-right: none; border-left: 3px solid transparent; }
+.sidebar-link:hover { background: rgba(255,255,255,0.06); }
+.sidebar-link.active {
+    background: linear-gradient(90deg, rgba(98,61,145,0.35), rgba(98,61,145,0.05));
+    border-color: #19B9E3;
+    color: #fff;
+}
+
+.kpi-card { transition: transform .25s ease, box-shadow .25s ease; }
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -8px rgba(98,61,145,0.28); }
+
+.tab-panel { animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px);} to { opacity:1; transform: translateY(0);} }
+
+.status-pill { font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 999px; display:inline-flex; align-items:center; gap:4px; }
+.status-pending { background:#FEF3C7; color:#92400E; }
+.status-processing { background:#DBEAFE; color:#1E40AF; }
+.status-shipped { background:#EDE9FE; color:#5B21B6; }
+.status-completed { background:#D1FAE5; color:#065F46; }
+
+.stock-in { background:#D1FAE5; color:#065F46; }
+.stock-low { background:#FEF3C7; color:#92400E; }
+.stock-out { background:#FEE2E2; color:#991B1B; }
+
+.modal-overlay { background: rgba(30,16,47,0.72); backdrop-filter: blur(4px); }
+
+table.admin-table th { position: sticky; top: 0; background: #fff; z-index: 5; }
+
+input[type="range"].discount-range::-webkit-slider-thumb { background:#623D91; }
+
+@media (max-width: 768px) {
+    .admin-sidebar { position: fixed; z-index: 60; height: 100vh; }
+}
+
+
+/* تكبير وإبعاد أيقونات الإجراءات في جدول المنتجات */
+#productsTableBody td:last-child {
+    text-align: right !important;
+   
+}
+
+#productsTableBody td:last-child button {
+    font-size: 1rem !important; /* تكبير الحجم */
+    padding: 0.4rem 0.6rem !important; /* توسيع المساحة القابلة للضغط */
+    margin: 0 0.25rem !important; /* مسافة بين زر الحذف والتعديل */
+}
